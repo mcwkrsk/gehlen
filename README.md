@@ -6,7 +6,7 @@ Gehlen (internal package name: `schat`) — a Tor messenger for small groups
 with information-theoretic message confidentiality.
 
 ![license](https://img.shields.io/badge/license-AGPL--3.0-blue.svg)
-![status](https://img.shields.io/badge/status-production%201.0.0-brightgreen.svg)
+![status](https://img.shields.io/badge/status-production%201.1.0-brightgreen.svg)
 
 A Tor messenger prototype with **information-theoretic confidentiality for
 message content**, small-group support, and no central server.
@@ -20,7 +20,7 @@ same topology principle as [Cwtch](https://cwtch.im) (onion-service
 identities, untrusted intermediaries), implemented here as a clean-room
 prototype so the OTP layer can be studied in isolation.
 
-> **Status: production application 1.0.0** (desktop GUI + CLI, packaged
+> **Status: production application 1.1.0** (desktop GUI + CLI, packaged
 > builds; unsigned binaries, external audit not yet performed). The
 > cryptography of the *content* layer is information-theoretic under
 > explicit assumptions (honest entropy, physical key ceremony,
@@ -70,6 +70,10 @@ prototype so the OTP layer can be studied in isolation.
   contacts, group chat, file transfer (chunked over individual OTP
   segments), ceremony wizard, node/Tor controls, and merged
   sent+received history.
+- **Reliability and UX** (since 1.1.0): persistent outbox with retry,
+  chunked long messages, named groups, history search/pin/TTL/unread state,
+  pool-budget reporting and ceremony sizing planner, peer ping and
+  revocation, and SHA-256 V2 file integrity with persistent transfer state.
 - **Zero runtime dependencies**: Python ≥ 3.11 standard library only
   (PyInstaller is needed only to *build* the packaged application).
 

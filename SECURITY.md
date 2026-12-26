@@ -2,7 +2,7 @@
 
 ## Status
 
-schat 1.0.0 is a production application built on the 0.1.0 protocol core.
+schat 1.1.0 is a production application built on the 0.1.0 protocol core.
 Binaries are unsigned and no external security audit has been performed
 yet; treat the cryptography as well-specified and tested, but not
 independently audited. The threat model — including everything schat does

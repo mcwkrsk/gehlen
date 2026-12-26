@@ -10,6 +10,6 @@ This is a research prototype, not a hardened production system.  Read
 SECURITY.md and docs/THREAT_MODEL.md before relying on it for anything.
 """
 
-__version__ = "1.0.0"
+__version__ = "1.1.0"
 
 __all__ = ["__version__"]

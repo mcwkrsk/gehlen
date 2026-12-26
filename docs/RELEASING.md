@@ -59,11 +59,9 @@ python scripts/fetch_tor.py                 # bundle real tor (tools/tor/)
 python -m unittest discover -s tests        # full suite green
 SCHAT_ONION_E2E=1 python -m unittest tests.test_onion_e2e_script   # optional, slow
 python scripts/make_release.py --sign-key ~/.ssh/schat_release_ed25519
-git tag -a v1.0.0 -m "schat 1.0.0"
-# Publishing needs YOUR GitHub remote + credentials (not available to automation here):
-git remote add origin <your-repo-url>       # once
+git tag -a v1.1.0 -m "schat 1.1.0"
 git push origin main
-git push origin v1.0.0                       # triggers .github/workflows/release.yml
+git push origin v1.1.0                       # triggers .github/workflows/release.yml
 ```
 
 The workflow (`.github/workflows/release.yml`, windows-latest) fetches Tor,
@@ -72,13 +70,15 @@ pushes. Signing in CI is optional: set the `SCHAT_SIGN_KEY` repository
 secret to the ed25519 private key contents; without it the workflow
 release is unsigned and says so in its log.
 
-## Current state (1.0.0)
+## Current state (1.1.0)
 
-- Artifacts built and SSH-signed locally; `SHA256SUMS` verifies; signature
-  verifies against the committed `allowed_signers`.
-- Tag `v1.0.0` created locally (annotated). **Pushing the tag / publishing
-  the GitHub Release still requires the maintainer's GitHub remote and
-  credentials** — no remote is configured in the development checkout.
+- Version bumped to 1.1.0 in `pyproject.toml` / `src/schat/__init__.py`,
+  README/SECURITY status lines, and `CHANGELOG.md` (1.0.0 entries that had
+  been left under *Unreleased* were moved into the 1.0.0 section).
+- The release is published by pushing the annotated tag `v1.1.0` to the
+  upstream `main` — `.github/workflows/release.yml` builds the artifacts
+  (unsigned unless the `SCHAT_SIGN_KEY` secret is set) and publishes the
+  GitHub Release. See `gh release list` / the Actions run for the result.
 - Binaries are not OS-code-signed (no Authenticode certificate); integrity
   comes from SHA256SUMS + the SSH signature above, not from platform
   trust. Windows SmartScreen may warn on first launch.

@@ -6,6 +6,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-26
+
 ### Fixed
 
 - Renewal reserve sizing: `pool_layout` now accounts for the 1-byte renewal
@@ -29,6 +31,29 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   groups (create/edit via CLI), budget and outbox controls.
 - `docs/FORMAL_MODEL.md` (pool state-machine invariants) and
   `docs/AUDIT_CHECKLIST.md` for independent review.
+
+## [1.0.0] - 2026-12-26
+
+Production application release on top of the 0.1.0 protocol core.
+
+### Added
+
+- Desktop application (`schat gui` / `schat-gui`): contacts, group chat,
+  merged sent+received history, ceremony wizard with SAS confirmation,
+  in-process node toggle, pool renewal, peer address editing.
+- File transfer: files are chunked into individual OTP envelopes and
+  reassembled into the receiver's `downloads/` directory.
+- Tor manager: finds a system `tor` binary, generates a loopback-only
+  torrc (SOCKS + hidden service), starts/stops the daemon, waits for the
+  onion hostname, and checks SOCKS reachability
+  (`schat torrc` / `schat tor-onion` / `schat tor-check`, GUI Start/Stop Tor).
+- Single-writer token lock (pid + heartbeat lock file, stale reclaim) so a
+  node/GUI process exclusively owns its token's pool cursors.
+- Application packaging: PyInstaller windowed build
+  (`scripts/build_app.py`, `scripts/build_windows.ps1`,
+  `packaging/launcher.py`) with a dependency-free zipapp fallback.
+- Tests: application-layer suite (history, locking, file round-trip,
+  torrc/onion handling, headless GUI smoke test) — 44 tests total.
 - POSIX `FileCounter` (XDG data dir, MAC-protected) as the default external
   monotonic counter off Windows, with persistence/tamper/default-selection
   tests; `scripts/linux_check.sh` runs the full suite plus a real Tor
@@ -69,29 +94,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   daemons, two hidden services, CLI ceremony, text + file + reply solely
   over `.onion` addresses (file verified by SHA-256). Opt-in unittest
   gate via `SCHAT_ONION_E2E=1`.
-
-## [1.0.0] - 2026-12-26
-
-Production application release on top of the 0.1.0 protocol core.
-
-### Added
-
-- Desktop application (`schat gui` / `schat-gui`): contacts, group chat,
-  merged sent+received history, ceremony wizard with SAS confirmation,
-  in-process node toggle, pool renewal, peer address editing.
-- File transfer: files are chunked into individual OTP envelopes and
-  reassembled into the receiver's `downloads/` directory.
-- Tor manager: finds a system `tor` binary, generates a loopback-only
-  torrc (SOCKS + hidden service), starts/stops the daemon, waits for the
-  onion hostname, and checks SOCKS reachability
-  (`schat torrc` / `schat tor-onion` / `schat tor-check`, GUI Start/Stop Tor).
-- Single-writer token lock (pid + heartbeat lock file, stale reclaim) so a
-  node/GUI process exclusively owns its token's pool cursors.
-- Application packaging: PyInstaller windowed build
-  (`scripts/build_app.py`, `scripts/build_windows.ps1`,
-  `packaging/launcher.py`) with a dependency-free zipapp fallback.
-- Tests: application-layer suite (history, locking, file round-trip,
-  torrc/onion handling, headless GUI smoke test) — 44 tests total.
 
 ### Changed
 

@@ -13,7 +13,7 @@ unter dem paarweisen Pool mit jedem Empfänger verschlüsselt und an dessen
 eigenen Knoten geliefert — dieselbe Topologie wie bei Cwtch, hier als eigen-
 ständige, prüfbare Implementierung der OTP-Schicht.
 
-> **Status: Produktionsanwendung 1.0.0** (GUI + CLI, paketierte Builds;
+> **Status: Produktionsanwendung 1.1.0** (GUI + CLI, paketierte Builds;
 > Binaries nicht Authenticode-signiert, kein externes Audit). Die
 > *Inhalts*-Kryptographie ist informationstheoretisch unter expliziten
 > Annahmen (ehrliche Entropie, physische Schlüsselzeremonie,
@@ -50,6 +50,10 @@ ständige, prüfbare Implementierung der OTP-Schicht.
   Kontakten, Gruppenchat, Verlauf, Dateiübertragung (in OTP-Segmente
   gechunkt), Zeremonie-Assistent, Knoten-/Tor-Steuerung. Dieselben Befehle
   per CLI.
+- **Zuverlässigkeit und UX** (seit 1.1.0): persistente Outbox mit Retry,
+  lange Nachrichten in Chunks, benannte Gruppen, Verlaufssuche/Pin/TTL/
+  ungelesen, Pool-Budgetbericht und Zeremonien-Planer, Peer-Ping und
+  Widerruf, SHA-256-V2-Dateien mit persistentem Transferstatus.
 - **Keine Laufzeit-Abhängigkeiten**: nur Python ≥ 3.11 Standardbibliothek
   (PyInstaller wird nur zum *Bauen* benötigt).
 
